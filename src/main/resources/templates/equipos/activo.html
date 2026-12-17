@@ -698,17 +698,36 @@
                         th:object="${tarea}">
                         <input type="hidden" name="activoReq" id="activoReq" th:value="*{activo.id}">
                         <div class="modal-body">
+                            <style>.popover { pointer-events: none; }</style>
                             <label class="form-label font-weight-bold detencion-label mb-2">Seleccionar
                                 Técnico(s):</label>
                             <div class="tech-selector-grid">
-                                <div th:each="tecnico : ${todosLosTecnicos}" class="tech-chip-wrapper">
+                                <div th:each="tecnico : ${todosLosTecnicos}" class="tech-chip-wrapper"
+                                     th:with="estaOcupado=${tecnicosOcupados != null and tecnicosOcupados[tecnico.id] == true},
+                                              detalleHtml=${tecnicosDetalleTareas != null ? tecnicosDetalleTareas[tecnico.id] : null}">
                                     <input type="checkbox" name="tecnicosIds" th:value="${tecnico.id}"
                                         th:id="'tech_' + ${tecnico.id}" class="tech-checkbox-input"
                                         th:checked="${tecnicosAsignar != null and #lists.contains(tecnicosAsignar, tecnico)}" />
-                                    <label th:for="'tech_' + ${tecnico.id}" class="tech-chip-card">
+                                    <label th:for="'tech_' + ${tecnico.id}"
+                                        class="tech-chip-card"
+                                        th:attr="data-toggle=${detalleHtml != null} ? 'popover' : null,
+                                                 data-trigger=${detalleHtml != null} ? 'hover' : null,
+                                                 data-html=${detalleHtml != null} ? 'true' : null,
+                                                 data-placement=${detalleHtml != null} ? 'auto' : null,
+                                                 data-container=${detalleHtml != null} ? 'body' : null,
+                                                 title=${detalleHtml != null} ? 'Tareas asignadas' : null,
+                                                 data-content=${detalleHtml}">
                                         <i class="fas fa-user-tie text-primary"></i>
-                                        <span class="tech-name"
-                                            th:text="${tecnico.nombreCompleto}"></span>
+                                        <div class="d-flex flex-column">
+                                            <span class="tech-name"
+                                                th:text="${tecnico.nombreCompleto}"></span>
+                                            <small th:if="${estaOcupado}" class="text-warning" style="font-size: 0.72rem; line-height: 1.2;">
+                                                <i class="fas fa-tools me-1"></i>Ocupado
+                                            </small>
+                                            <small th:if="${!estaOcupado and detalleHtml != null}" class="text-info" style="font-size: 0.72rem; line-height: 1.2;">
+                                                <i class="fas fa-clock me-1"></i>Requerido
+                                            </small>
+                                        </div>
                                         <i class="fas fa-check-circle check-mark"></i>
                                     </label>
                                 </div>
@@ -1276,6 +1295,9 @@
 
     <script th:inline="javascript">
         $(document).ready(function () {
+            $('[data-toggle="popover"]').popover({
+                boundary: 'window'
+            });
             var activo = [[${ activo }]];
             var contextPath = /*[[@{/}]]*/ '/inicio/';
             var wsUrl = contextPath + 'ws-sigmaweb';

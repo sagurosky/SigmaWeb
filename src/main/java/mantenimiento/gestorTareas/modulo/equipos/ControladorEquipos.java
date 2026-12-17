@@ -480,7 +480,46 @@ public class ControladorEquipos {
                 && tareaActivo.getSolicita().equalsIgnoreCase(usuarioActual));
         model.addAttribute("puedeCancelarDetencion", puedeCancelarDetencion);
 
-        model.addAttribute("todosLosTecnicos", tecnicoService.findAllByTenant());
+        List<Tecnico> todosLosTecnicos = tecnicoService.findAllByTenant();
+        model.addAttribute("todosLosTecnicos", todosLosTecnicos);
+
+        // Mapa de técnicos ocupados en otras tareas ("enProceso" o "abierto")
+        Map<Long, Boolean> tecnicosOcupados = new HashMap<>();
+        Map<Long, String> tecnicosDetalleTareas = new HashMap<>();
+        for (Tecnico t : todosLosTecnicos) {
+            if (t.getAsignaciones() != null) {
+                List<String> enProcesoItems = new ArrayList<>();
+                List<String> enEsperaItems = new ArrayList<>();
+
+                for (var asig : t.getAsignaciones()) {
+                    if (asig.getTarea() == null) continue;
+                    String estadoTarea = asig.getTarea().getEstado();
+                    boolean esOtraTarea = (tareaActivo == null || !asig.getTarea().getId().equals(tareaActivo.getId()));
+                    if (!esOtraTarea) continue;
+
+                    String nombreActivo = (asig.getTarea().getActivo() != null && asig.getTarea().getActivo().getNombre() != null)
+                            ? asig.getTarea().getActivo().getNombre()
+                            : "Otra tarea";
+
+                    if ("enProceso".equalsIgnoreCase(estadoTarea) && enProcesoItems.isEmpty()) {
+                        enProcesoItems.add("<div class='mb-1'><span class='badge badge-warning text-dark mr-1'>Trabajando</span> <strong>" + nombreActivo + "</strong></div>");
+                    } else if ("enProceso".equalsIgnoreCase(estadoTarea) || "abierto".equalsIgnoreCase(estadoTarea)) {
+                        enEsperaItems.add("<div class='mb-1 text-muted'><span class='badge badge-secondary mr-1'>Requerido</span> " + nombreActivo + "</div>");
+                    }
+                }
+
+                if (!enProcesoItems.isEmpty() || !enEsperaItems.isEmpty()) {
+                    // Ocupado si está trabajando actualmente en otra tarea (o requerido en otras)
+                    tecnicosOcupados.put(t.getId(), !enProcesoItems.isEmpty());
+                    StringBuilder sb = new StringBuilder();
+                    enProcesoItems.forEach(sb::append);
+                    enEsperaItems.forEach(sb::append);
+                    tecnicosDetalleTareas.put(t.getId(), sb.toString());
+                }
+            }
+        }
+        model.addAttribute("tecnicosOcupados", tecnicosOcupados);
+        model.addAttribute("tecnicosDetalleTareas", tecnicosDetalleTareas);
         model.addAttribute("cantidadActivosDetenidos", activoService.findByStatus("detenida").size());
         model.addAttribute("promedios", Arrays.asList("1 anio", "6 meses", "3 meses", "1 mes"));
 
