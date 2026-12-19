@@ -48,7 +48,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .and()
                 .authorizeRequests()
                 .antMatchers("/accionDeDispositivo", "/notificaciones/**").permitAll()
-                .antMatchers("/gestionUsuarios/**", "/crearUsuario/**", "/editarUsuario/**", "/guardarUsuarioEditado/**", "/eliminarUsuario/**", "/gestionar/**", "/tecnicoDatosEmpresa/**", "/editar/**", "/modificar/**", "/usuario/activarSuscripcion/**", "/usuario/cancelarSuscripcion/**").hasAnyRole("ADMIN", "SUPERADMIN")
+                .antMatchers("/gestionUsuarios/**", "/crearUsuario/**", "/editarUsuario/**", "/guardarUsuarioEditado/**", "/eliminarUsuario/**", "/gestionar/**", "/tecnicoDatosEmpresa/**", "/editar/**", "/modificar/**", "/usuario/activarSuscripcion/**", "/usuario/cancelarSuscripcion/**", "/configuraciones/**").hasAnyRole("ADMIN", "SUPERADMIN")
                 .antMatchers("/", "/editar/**", "/modificar/**").hasAnyRole("MANT", "ADMIN", "PROD", "SUPERADMIN")
                 .antMatchers("/", "/index/**", "/dashboard/**", "/api/dashboard/**").hasAnyRole("MANT", "ADMIN", "PROD", "TECNICO", "MONITOR", "SUPERADMIN")
                 .antMatchers("/api/registro").permitAll()

@@ -25,6 +25,12 @@ public class Tenant {
     @Column(name = "fecha_alta")
     private LocalDateTime fechaAlta;
 
+    @Column(name = "inicio_de_actividades")
+    private LocalDateTime inicioDeActividades;
+
+    @Column(name = "rango_indicadores")
+    private String rangoIndicadores = "1 anio";
+
     @NotBlank
     @Column(name="nombre", nullable = false)
     private String nombre;

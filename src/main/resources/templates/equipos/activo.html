@@ -353,25 +353,13 @@
                     <i class="fas fa-chart-pie text-primary"></i> Indicadores de Mantenimiento
                 </h3>
                 <div>
-                    <div sec:authorize="hasRole('ROLE_ADMIN')">
-                        <form th:action="@{/cambiarPromedioMovil/}+ ${activo.id}" method="post"
-                            th:id="formCambiarPromedioMovil" th:object="${activo}" enctype="multipart/form-data">
-                            <select th:field="*{promedioMovil}" class="form-select form-select-sm" id="promedioMovil"
-                                required="true" onchange="document.getElementById('formCambiarPromedioMovil').submit()">
-                                <option th:each="promedio : ${promedios}" th:value="${promedio}" th:text="${promedio}">
-                                </option>
-                            </select>
-                        </form>
-                    </div>
-                    <div sec:authorize="not hasRole('ROLE_ADMIN')">
-                        <span class="badge bg-secondary" th:text="'Ventana: ' + ${activo.promedioMovil}"></span>
-                    </div>
+                    <span class="badge bg-secondary" th:text="'Ventana: ' + ${rangoIndicadores}"></span>
                 </div>
             </div>
 
             <!-- Grid de Tarjetas KPI -->
             <div class="kpi-grid">
-                <div class="kpi-card" th:title="'Ventana: '+${activo.promedioMovil}">
+                <div class="kpi-card" th:title="'Ventana: '+${rangoIndicadores}">
                     <div class="kpi-title">
                         <span>MTBF</span>
                         <i class="fas fa-history text-primary"></i>

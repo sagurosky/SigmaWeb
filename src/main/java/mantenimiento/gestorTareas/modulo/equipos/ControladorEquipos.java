@@ -66,6 +66,8 @@ public class ControladorEquipos {
     PreventivoService preventivoService;
     @Autowired
     AsignacionPreventivoDao asignacionPreventivoService;
+    @Autowired
+    mantenimiento.gestorTareas.infraestructura.multitenant.TenantDao tenantDao;
     // dejo ejemplo paravolver a armar plantilla cuando sea necesario
     // @GetMapping("/aplicadoresDeAdhesivo")
     // public String aplicadoresDeAdhesivo(Model model) {
@@ -397,10 +399,22 @@ public class ControladorEquipos {
         }
         model.addAttribute("minutosMes", minutosMes);
 
+        String rangoIndicadores = null;
+        LocalDateTime inicioDeActividades = null;
+        if (TenantContext.getTenantId() != null) {
+            var tenantOpt = tenantDao.findById(TenantContext.getTenantId());
+            if (tenantOpt.isPresent()) {
+                rangoIndicadores = tenantOpt.get().getRangoIndicadores();
+                inicioDeActividades = tenantOpt.get().getInicioDeActividades();
+            }
+        }
+        if (rangoIndicadores == null || rangoIndicadores.trim().isEmpty()) {
+            rangoIndicadores = "1 anio";
+        }
+        model.addAttribute("rangoIndicadores", rangoIndicadores);
+
         LocalDateTime desde = TiempoUtils.haceAnios(1);
-        if (activo.getPromedioMovil() == null)
-            activo.setPromedioMovil("1 anio");
-        switch (activo.getPromedioMovil()) {
+        switch (rangoIndicadores) {
             case "1 anio":
                 desde = TiempoUtils.haceAnios(1);
                 break;
@@ -418,9 +432,9 @@ public class ControladorEquipos {
         // para que calcule bien los indicadores al principio le pongo la fecha de
         // inicio de actividades
         // sino toma todo lo anterior como maquina operativa
-
-        // LocalDateTime inicioDeActividades=LocalDateTime.of(2025,6,5,19,8);
-        LocalDateTime inicioDeActividades = ArchivoExterno.getDateTime("inicioDeActividades");
+        if (inicioDeActividades == null) {
+            inicioDeActividades = ArchivoExterno.getDateTime("inicioDeActividades");
+        }
         log.info("inicio de actividades: " + inicioDeActividades);
         if (inicioDeActividades != null) {
             if (desde.isBefore(inicioDeActividades))

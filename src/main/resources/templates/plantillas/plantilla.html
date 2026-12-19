@@ -511,6 +511,11 @@
                             </a>
                         </div>
                     </div>
+                    <div sec:authorize="hasRole('ROLE_ADMIN')">
+                        <a id="botonConfiguraciones" th:href="@{/configuraciones}" class="btn">
+                            <i class="fas fa-cog"></i> Configuraciones
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>

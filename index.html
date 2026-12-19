@@ -299,7 +299,7 @@
       letter-spacing: -1px;
     }
 
-    .hero-title .gradient-text {
+    .gradient-text {
       background: linear-gradient(135deg, var(--blue-300), var(--cyan-300), var(--amber-300));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -468,7 +468,33 @@
       -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid var(--glass-border);
       border-bottom: 1px solid var(--glass-border);
-      padding: 40px 0;
+      padding: 44px 0 36px;
+    }
+
+    .pillar-callout {
+      max-width: 960px;
+      margin: 0 auto 30px;
+      padding: 0 32px 28px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .pillar-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--amber-300);
+      margin-bottom: 8px;
+    }
+
+    .pillar-headline {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(1.35rem, 2.6vw, 2rem);
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--white);
     }
 
     .stats-grid {
@@ -482,7 +508,7 @@
 
     .stat-item {
       text-align: center;
-      padding: 20px;
+      padding: 16px 20px;
       position: relative;
     }
 
@@ -498,13 +524,13 @@
 
     .stat-number {
       font-family: 'Outfit', sans-serif;
-      font-size: 3rem;
+      font-size: 2.35rem;
       font-weight: 800;
       background: linear-gradient(135deg, var(--blue-300), var(--cyan-300));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      line-height: 1;
+      line-height: 1.1;
       margin-bottom: 6px;
     }
 
@@ -707,6 +733,55 @@
       font-size: 14px;
       color: rgba(255, 255, 255, 0.6);
       line-height: 1.7;
+    }
+
+    .feature-card-wide {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 36px 40px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.14) 0%, rgba(34, 211, 238, 0.06) 100%);
+      border-color: rgba(34, 211, 238, 0.28);
+    }
+
+    .feature-card-wide-content {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      flex: 1;
+    }
+
+    .feature-card-wide-content .feature-icon {
+      margin-bottom: 0;
+      flex-shrink: 0;
+    }
+
+    .feature-card-wide-actions {
+      flex-shrink: 0;
+    }
+
+    .btn-outline-cyan {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 50px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: var(--cyan-300);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline-cyan:hover {
+      background: rgba(34, 211, 238, 0.22);
+      color: var(--white);
+      transform: translateY(-2px);
     }
 
     /* =============================================
@@ -1309,6 +1384,248 @@
     .price-card.featured:hover {
       box-shadow: 0 0 80px rgba(34, 211, 238, 0.2), 0 30px 80px rgba(0, 0, 0, 0.4);
     }
+
+    /* =============================================
+       OPPORTUNITY BANNER (PRECIO CONGELADO)
+    ============================================= */
+    .opportunity-banner {
+      max-width: 872px;
+      margin: 40px auto 0;
+      padding: 28px 32px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(34, 211, 238, 0.08));
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .opportunity-banner-text h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--amber-300);
+      margin-bottom: 6px;
+    }
+
+    .opportunity-banner-text p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.6;
+    }
+
+    /* =============================================
+       CONTACT SECTION
+    ============================================= */
+    #contacto {
+      background: linear-gradient(180deg, var(--blue-950) 0%, #071122 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      max-width: 880px;
+      margin: 48px auto 0;
+    }
+
+    .contact-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: 36px 32px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(34, 211, 238, 0.4);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .contact-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      background: rgba(34, 211, 238, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+    }
+
+    .contact-card h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .contact-note {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--amber-300);
+      background: rgba(251, 191, 36, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+
+    .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 13px 26px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 8px 25px rgba(34, 197, 94, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.5);
+    }
+
+    /* =============================================
+       MODAL PRECIO CONGELADO
+    ============================================= */
+    .sigma-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 13, 26, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .sigma-modal-overlay.open {
+      display: flex;
+    }
+
+    .sigma-modal {
+      background: linear-gradient(145deg, #0f2447, #0a1628);
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: var(--radius-2xl);
+      max-width: 640px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 36px 34px;
+      position: relative;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+      animation: modalFadeIn 0.25s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .sigma-modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .sigma-modal-close:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .sigma-modal h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      padding-right: 36px;
+    }
+
+    .sigma-modal-block {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .sigma-modal-block h4 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--cyan-300);
+      margin-bottom: 6px;
+    }
+
+    .sigma-modal-block p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.6;
+    }
+
+    @media (max-width: 900px) {
+      .feature-card-wide {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 32px 28px;
+      }
+
+      .feature-card-wide-content {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .opportunity-banner {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -1326,7 +1643,8 @@
       <li><a href="#features">Beneficios</a></li>
       <li><a href="#howto">¿Cómo funciona?</a></li>
       <li><a href="#pricing">Planes</a></li>
-      <li><a href="#form" class="nav-cta">Probar gratis</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="#form-section" class="nav-cta">Probar gratis</a></li>
     </ul>
   </nav>
 
@@ -1347,7 +1665,7 @@
     <div class="hero-content">
       <div class="hero-badge">
         <span></span>
-        CMMS Industrial · Versión 2025
+        Creado en planta, no en un escritorio · CMMS Industrial
       </div>
       <img src="logoReg.png" alt="Sigmaweb" class="hero-logo" />
       <h1 class="hero-title">
@@ -1355,11 +1673,11 @@
         desde el <span class="gradient-text">layout de tu planta</span>
       </h1>
       <p class="hero-subtitle">
-        Sigmaweb es un CMMS simple, adaptable y económico. Centraliza órdenes de trabajo, activos e indicadores en
-        tiempo real.
+        Diseñado con años de experiencia real en mantenimiento industrial. Recibe alertas de detención en vivo sobre el
+        plano de tu planta y coordina cada intervención, técnico e indicador sin burocracia innecesaria.
       </p>
       <div class="hero-buttons">
-        <a href="#form" class="btn-primary" id="hero-btn-free">
+        <a href="#form-section" class="btn-primary" id="hero-btn-free">
           🚀 Probar gratis
         </a>
         <a href="https://sigmawebapp.com/inicio/" target="_blank" class="btn-amber" id="hero-btn-cmms">
@@ -1387,25 +1705,34 @@
   </section>
 
   <!-- ================================================
-       STATS BAR
+       PILLAR & STATS BAR
   ================================================ -->
   <div id="stats-bar">
+    <div class="pillar-callout" data-aos="fade-up">
+      <span class="pillar-kicker">Know-how de planta</span>
+      <h2 class="pillar-headline">
+        No es un software genérico de oficina: <span class="gradient-text">está hecho por quienes viven el mantenimiento</span>
+      </h2>
+      <p style="max-width: 680px; margin: 0.75rem auto 0; color: var(--text-secondary, #94a3b8); font-size: 0.98rem; line-height: 1.6;">
+        Cada flujo de Sigmaweb nació resolviendo problemas reales en piso de producción: paradas sin visibilidad, técnicos asignados a ciegas e indicadores difíciles de defender.
+      </p>
+    </div>
     <div class="stats-grid">
       <div class="stat-item" data-aos="fade-up" data-aos-delay="0">
-        <div class="stat-number" data-count="99">0</div>
-        <div class="stat-label">% Uptime garantizado</div>
+        <div class="stat-number">$0</div>
+        <div class="stat-label">Cuenta Administrador inicial (sin tarjeta)</div>
       </div>
       <div class="stat-item" data-aos="fade-up" data-aos-delay="100">
-        <div class="stat-number" data-count="500" data-suffix="+">0</div>
-        <div class="stat-label">Activos gestionados</div>
+        <div class="stat-number">3 pasos</div>
+        <div class="stat-label">Para poner tu planta en marcha</div>
       </div>
       <div class="stat-item" data-aos="fade-up" data-aos-delay="200">
-        <div class="stat-number" data-count="35" data-suffix="%">0</div>
-        <div class="stat-label">Reducción de fallas</div>
+        <div class="stat-number">En vivo</div>
+        <div class="stat-label">Alertas de detención sobre el plano</div>
       </div>
       <div class="stat-item" data-aos="fade-up" data-aos-delay="300">
-        <div class="stat-number" data-count="0">$0</div>
-        <div class="stat-label">Para comenzar hoy</div>
+        <div class="stat-number">5 roles</div>
+        <div class="stat-label">Admin, Mant., Prod., Técnico y Monitor</div>
       </div>
     </div>
   </div>
@@ -1452,9 +1779,9 @@
     <div class="trust-strip">
       <div class="trust-item"><span class="trust-icon">🏭</span> Industria manufacturera</div>
       <div class="trust-item"><span class="trust-icon">⚙️</span> Plantas de producción</div>
-      <div class="trust-item"><span class="trust-icon">🔒</span> Datos seguros en la nube</div>
+      <div class="trust-item"><span class="trust-icon">☁️</span> Nube u On-Premise</div>
       <div class="trust-item"><span class="trust-icon">📱</span> Acceso desde cualquier dispositivo</div>
-      <div class="trust-item"><span class="trust-icon">🆓</span> Sin tarjeta de crédito</div>
+      <div class="trust-item"><span class="trust-icon">🆓</span> Sin tarjeta de crédito para iniciar</div>
     </div>
   </div>
 
@@ -1465,45 +1792,53 @@
     <div class="container">
       <div class="text-center" data-aos="fade-up">
         <span class="section-label">✨ Capacidades</span>
-        <h2 class="section-title">Todo lo que necesitas para gestionar el mantenimiento</h2>
-        <p class="section-subtitle">Herramientas potentes sin la complejidad de los sistemas tradicionales.</p>
+        <h2 class="section-title">Herramientas potentes,<br><span class="gradient-text">sin la complejidad de los sistemas tradicionales</span></h2>
+        <p class="section-subtitle">Todo lo que necesitas para coordinar mantenimiento y producción desde el primer día, sin implementaciones eternas ni capacitaciones interminables.</p>
       </div>
       <div class="features-grid">
         <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
           <div class="feature-icon">🗺️</div>
           <h3 class="feature-title">Layout interactivo</h3>
-          <p class="feature-desc">Accede a cualquier activo directamente desde el plano de tu planta. Consulta
-            historial, gráficos e indicadores en segundos sin salir de la vista del layout.</p>
+          <p class="feature-desc">Accede a cualquier activo directamente desde el plano de tu planta. Consulta historial, gráficos e indicadores en segundos sin salir de la vista del layout.</p>
         </div>
         <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
-          <div class="feature-icon">🔧</div>
-          <h3 class="feature-title">Preventivos inteligentes</h3>
-          <p class="feature-desc">Programa y gestiona mantenimientos preventivos con sugerencias automáticas. Mantén tus
-            equipos operativos y reduce las fallas imprevistas.</p>
+          <div class="feature-icon">🔔</div>
+          <h3 class="feature-title">Conexión Producción y Mantenimiento</h3>
+          <p class="feature-desc">Producción notifica detenciones con un clic sobre el layout y Mantenimiento responde con alertas en tiempo real, asignación de técnicos y liberación controlada.</p>
         </div>
         <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
-          <div class="feature-icon">📊</div>
-          <h3 class="feature-title">Indicadores automáticos</h3>
-          <p class="feature-desc">Métricas claras en tiempo real: MTTR, MTBF, disponibilidad y más. Cálculo automático a
-            partir de las detenciones y OT registradas.</p>
+          <div class="feature-icon">📐</div>
+          <h3 class="feature-title">Editor de planos integrado</h3>
+          <p class="feature-desc">No dependas de terceros ni de cargas lentas: sube la imagen del plano de tu planta, ubica tus equipos visualmente y comienza a operar en minutos.</p>
         </div>
         <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
-          <div class="feature-icon">📋</div>
-          <h3 class="feature-title">Órdenes de trabajo</h3>
-          <p class="feature-desc">Crea, asigna y rastrea órdenes de trabajo con estados en tiempo real. Prioridad,
-            técnico asignado y tiempo de resolución registrados automáticamente.</p>
+          <div class="feature-icon">🔧</div>
+          <h3 class="feature-title">Preventivos inteligentes</h3>
+          <p class="feature-desc">Programa y gestiona mantenimientos preventivos con sugerencias automáticas. Mantén tus equipos operativos y anticipa detenciones imprevistas.</p>
         </div>
         <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
-          <div class="feature-icon">🏪</div>
-          <h3 class="feature-title">Gestión de inventario</h3>
-          <p class="feature-desc">Controla el stock de repuestos vinculado a cada activo. Recibe alertas de bajo stock y
-            asocia consumos directamente a las órdenes de trabajo.</p>
+          <div class="feature-icon">📊</div>
+          <h3 class="feature-title">Indicadores automáticos</h3>
+          <p class="feature-desc">Métricas claras en tiempo real: MTTR, MTBF, disponibilidad y análisis por equipo o técnico, calculados automáticamente desde las intervenciones registradas.</p>
         </div>
         <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
-          <div class="feature-icon">☁️</div>
-          <h3 class="feature-title">100% en la nube</h3>
-          <p class="feature-desc">Sin instalaciones ni servidores propios. Accede desde cualquier dispositivo, en
-            cualquier momento, con actualizaciones automáticas incluidas.</p>
+          <div class="feature-icon">📑</div>
+          <h3 class="feature-title">Informes técnicos y desempeño</h3>
+          <p class="feature-desc">Genera informes formales a partir de las tareas resueltas con circuito de validación. Registra perfiles técnicos y evalúa el desempeño del equipo.</p>
+        </div>
+        <div class="feature-card feature-card-wide" data-aos="fade-up" data-aos-delay="200">
+          <div class="feature-card-wide-content">
+            <div class="feature-icon">☁️</div>
+            <div>
+              <h3 class="feature-title">100% en la nube o instalación On-Premise</h3>
+              <p class="feature-desc">Úsalo 100% en la nube sin instalaciones ni servidores propios desde cualquier dispositivo, con actualizaciones automáticas incluidas. ¿Tu empresa requiere alojar el sistema en su propia red o servidor local? También ofrecemos la alternativa <strong>On-Premise</strong> adaptada a tus requerimientos.</p>
+            </div>
+          </div>
+          <div class="feature-card-wide-actions">
+            <a href="https://wa.me/5491131868384?text=Hola%2C%20quisiera%20consultar%20por%20la%20alternativa%20On-Premise%20de%20SigmaWeb." target="_blank" rel="noopener" class="btn-outline-cyan">
+              💬 Consultar por On-Premise
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -1524,7 +1859,7 @@
         <div class="step-item" data-aos="fade-up" data-aos-delay="0">
           <div class="step-number">1</div>
           <h3 class="step-title">Regístrate gratis</h3>
-          <p class="step-desc">Crea tu cuenta en segundos. Sin tarjeta de crédito, sin contratos.</p>
+          <p class="step-desc">Crea tu usuario Administrador desde esta página. Sin tarjeta de crédito, sin contratos.</p>
         </div>
         <div class="step-item" data-aos="fade-up" data-aos-delay="150">
           <div class="step-number">2</div>
@@ -1534,7 +1869,7 @@
         <div class="step-item" data-aos="fade-up" data-aos-delay="300">
           <div class="step-number">3</div>
           <h3 class="step-title">Gestiona en tiempo real</h3>
-          <p class="step-desc">Administra OT, preventivos e indicadores desde una sola plataforma.</p>
+          <p class="step-desc">Recibe notificaciones de detención en vivo, administra preventivos e indicadores desde una sola plataforma.</p>
         </div>
       </div>
     </div>
@@ -1546,45 +1881,59 @@
   <section id="pricing">
     <div class="container">
       <div class="text-center" data-aos="fade-up">
-        <span class="section-label">💎 Planes</span>
-        <h2 class="section-title">Elige el plan ideal para tu empresa</h2>
-        <p class="section-subtitle">Precios transparentes sin sorpresas. Comienza gratis y escala cuando lo necesites.
-        </p>
+        <span class="section-label">💎 Modelo transparente</span>
+        <h2 class="section-title">Comienza gratis, escala a tu ritmo</h2>
+        <p class="section-subtitle">Crea tu usuario Administrador sin costo desde esta página y suma colaboradores dentro del sistema cuando tu planta lo necesite.</p>
       </div>
       <div class="pricing-grid">
-        <!-- Free plan -->
+        <!-- Admin free plan -->
         <div class="price-card" data-aos="fade-right" data-aos-delay="100">
-          <p class="plan-name">🆓 Gratis</p>
-          <p class="plan-desc">Perfecto para comenzar y explorar todas las funciones</p>
+          <p class="plan-name">🆓 Administrador Inicial</p>
+          <p class="plan-desc">Regístrate aquí abajo e ingresa de inmediato al CMMS para configurar tu planta.</p>
           <div class="plan-price"><span class="currency">$</span>0</div>
-          <div class="plan-period">para siempre · sin tarjeta</div>
+          <div class="plan-period">ARS · para siempre · sin tarjeta</div>
           <ul class="plan-features">
-            <li><span class="check">✓</span> 1 usuario administrador</li>
-            <li><span class="check">✓</span> Layout interactivo</li>
-            <li><span class="check">✓</span> Órdenes de trabajo ilimitadas</li>
-            <li><span class="check">✓</span> Indicadores automáticos</li>
-            <li><span class="check">✓</span> Acceso completo a todas las funciones</li>
+            <li><span class="check">✓</span> 1 usuario Administrador completo</li>
+            <li><span class="check">✓</span> Layout interactivo y editor de planos</li>
+            <li><span class="check">✓</span> Gestión de preventivos e indicadores</li>
+            <li><span class="check">✓</span> Acceso inmediato sin tarjeta de crédito</li>
+            <li><span class="check">✓</span> Sin vencimientos ni contratos atados</li>
           </ul>
-          <a href="#form" class="btn-primary" id="free-plan-btn"
-            style="display:block; text-align:center; text-decoration:none;">Comenzar gratis</a>
+          <a href="#form-section" class="btn-primary" id="free-plan-btn"
+            style="display:block; text-align:center; text-decoration:none;">Crear administrador gratis</a>
         </div>
 
-        <!-- Business plan -->
+        <!-- Additional Users plan -->
         <div class="price-card featured" data-aos="fade-left" data-aos-delay="200">
-          <div class="featured-badge">Más Popular</div>
-          <p class="plan-name">🏢 Empresas</p>
-          <p class="plan-desc">Para equipos de mantenimiento con múltiples técnicos</p>
-          <div class="plan-price"><span class="currency">$</span>10</div>
-          <div class="plan-period">por usuario / mes · facturación mensual</div>
+          <div class="featured-badge">🔒 Precio Congelado</div>
+          <p class="plan-name">👥 Usuarios Adicionales</p>
+          <p class="plan-desc">Crea todos los usuarios que necesite tu equipo desde el panel Gestión de Usuarios.</p>
+          <div class="plan-price"><span class="currency">$</span>20.000</div>
+          <div class="plan-period">ARS por usuario / mes · vía Mercado Pago</div>
           <ul class="plan-features">
-            <li><span class="check">✓</span> Usuarios ilimitados</li>
-            <li><span class="check">✓</span> Múltiples plantas y layouts</li>
-            <li><span class="check">✓</span> Soporte prioritario</li>
-            <li><span class="check">✓</span> Reportes exportables (Excel/PDF)</li>
-            <li><span class="check">✓</span> Integraciones y API disponible</li>
+            <li><span class="check">✓</span> Roles Mantenimiento, Producción, Técnico y Monitor</li>
+            <li><span class="check">✓</span> Alertas de detención en tiempo real e informes</li>
+            <li><span class="check">✓</span> Altas y bajas libres sin penalizaciones</li>
+            <li><span class="check">✓</span> Nuevas funciones y mejoras incluidas</li>
+            <li><span class="check">✓</span> Tarifa original congelada ante futuros aumentos</li>
           </ul>
-          <a href="#form" class="btn-amber" id="business-plan-btn"
-            style="display:block; text-align:center; text-decoration:none;">Solicitar demo</a>
+          <button type="button" class="btn-amber" id="business-plan-btn" onclick="abrirModalPrecio()"
+            style="width:100%; justify-content:center; margin-bottom: 10px;">💎 Ver ventaja Precio Congelado</button>
+          <a href="#form-section"
+            style="display:block; text-align:center; font-size:13px; color: var(--cyan-300); text-decoration:none;">Registrate gratis primero y agrega usuarios luego →</a>
+        </div>
+      </div>
+
+      <!-- Gancho comercial / Oportunidad -->
+      <div class="opportunity-banner" data-aos="fade-up" data-aos-delay="150">
+        <div class="opportunity-banner-text">
+          <h3>🚀 Oportunidad para primeros usuarios: bloquea el valor de $20.000 ARS/mes</h3>
+          <p>A medida que Sigmaweb incorpore nuevos módulos (como gestión de repuestos y nuevas capacidades), la tarifa mensual irá aumentando para nuevos ingresos — pero <strong>los usuarios ya registrados mantienen para siempre su valor original</strong>.</p>
+        </div>
+        <div style="flex-shrink: 0;">
+          <button type="button" class="btn-outline-cyan" onclick="abrirModalPrecio()">
+            ℹ️ ¿Cómo funciona?
+          </button>
         </div>
       </div>
     </div>
@@ -1596,8 +1945,8 @@
   <section id="form-section">
     <div class="container">
       <div class="form-container" data-aos="fade-up">
-        <h2 class="form-title">Crea tu cuenta gratis</h2>
-        <p class="form-subtitle">Acceso inmediato · Sin tarjeta de crédito · Sin compromisos</p>
+        <h2 class="form-title">Crea tu usuario Administrador gratis</h2>
+        <p class="form-subtitle">Acceso inmediato al CMMS · Sin tarjeta de crédito · Sin compromisos</p>
 
         <form id="registroForm" action="https://sigmawebapp.com/inicio/api/registro" method="POST">
           <div class="input-group">
@@ -1638,6 +1987,45 @@
   </section>
 
   <!-- ================================================
+       CONTACT SECTION
+  ================================================ -->
+  <section id="contacto">
+    <div class="container">
+      <div class="text-center" data-aos="fade-up">
+        <span class="section-label">💬 Soporte y consultas</span>
+        <h2 class="section-title">¿Tienes dudas o necesitas asesoramiento?</h2>
+        <p class="section-subtitle">Escríbenos por consultas técnicas, ayuda con la puesta en marcha de tu planta o implementación On-Premise.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card" data-aos="fade-up" data-aos-delay="0">
+          <div class="contact-icon">💬</div>
+          <h3>WhatsApp Directo</h3>
+          <p>Comunícate por mensaje para resolver dudas rápidas, coordinar una demostración o consultar por instalación On-Premise.</p>
+          <div class="contact-note">📵 Solo WhatsApp · No se atienden llamadas</div>
+          <br />
+          <a href="https://wa.me/5491131868384?text=Hola%2C%20quisiera%20hacer%20una%20consulta%20sobre%20SigmaWeb%20CMMS."
+             target="_blank" rel="noopener" class="btn-whatsapp" id="contact-whatsapp-btn">
+            💬 Chatear al 11 3186-8384
+          </a>
+        </div>
+        <div class="contact-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="contact-icon">✉️</div>
+          <h3>Correo Electrónico</h3>
+          <p>Envíanos tu consulta detallada, solicitud de soporte o propuesta comercial para tu empresa y te responderemos a la brevedad.</p>
+          <div class="contact-note" style="color: var(--cyan-300); background: rgba(34, 211, 238, 0.1); border-color: rgba(34, 211, 238, 0.3);">
+            app.sigma.web@gmail.com
+          </div>
+          <br />
+          <a href="mailto:app.sigma.web@gmail.com?subject=Consulta%20sobre%20SigmaWeb%20CMMS"
+             class="btn-primary" id="contact-email-btn">
+            ✉️ Enviar correo
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
        FOOTER
   ================================================ -->
   <footer>
@@ -1650,15 +2038,47 @@
           <a href="#demos">Demo</a>
           <a href="#features">Beneficios</a>
           <a href="#pricing">Planes</a>
-          <a href="#form">Registro</a>
+          <a href="#form-section">Registro</a>
+          <a href="#contacto">Contacto</a>
           <a href="https://sigmawebapp.com/inicio/" target="_blank">Acceder</a>
         </nav>
       </div>
       <div class="footer-bottom">
-        <p>© 2025 Sigmaweb · CMMS Interactivo Industrial · Todos los derechos reservados.</p>
+        <p>© 2026 Sigmaweb · CMMS Interactivo Industrial · app.sigma.web@gmail.com · WhatsApp (solo mensajes): 11 3186-8384</p>
       </div>
     </div>
   </footer>
+
+  <!-- ================================================
+       MODAL BENEFICIO PRECIO CONGELADO
+  ================================================ -->
+  <div class="sigma-modal-overlay" id="modalPrecioCongelado" role="dialog" aria-modal="true" aria-labelledby="modalPrecioTitle">
+    <div class="sigma-modal">
+      <button type="button" class="sigma-modal-close" onclick="cerrarModalPrecio()" aria-label="Cerrar">✕</button>
+      <span class="section-label" style="margin-bottom: 6px;">🔒 Beneficio Early Adopter</span>
+      <h3 id="modalPrecioTitle">¿Cómo funcionan las suscripciones y el Precio Congelado?</h3>
+
+      <div class="sigma-modal-block">
+        <h4>1. Tu usuario Administrador es 100% gratuito</h4>
+        <p>Al completar el formulario de registro en esta web, creas tu empresa y tu primer usuario <strong>Administrador</strong> sin costo ni tarjeta. Desde allí entras directo al CMMS para cargar el plano de tu planta y probar todas las funciones.</p>
+      </div>
+
+      <div class="sigma-modal-block">
+        <h4>2. Suma tu equipo dentro del CMMS ($20.000 ARS/mes por usuario)</h4>
+        <p>Cuando quieras incorporar personal operativo (Mantenimiento, Producción, Técnicos o Monitor), los creas desde el panel <em>Gestión de Usuarios</em> mediante una suscripción mensual en Mercado Pago de <strong>$20.000 ARS por usuario</strong>. Puedes dar de baja cualquier usuario en 1 clic sin contratos ni permanencia.</p>
+      </div>
+
+      <div class="sigma-modal-block" style="border-color: rgba(251, 191, 36, 0.35); background: rgba(251, 191, 36, 0.08);">
+        <h4 style="color: var(--amber-300);">3. ¿Por qué conviene activar usuarios ahora? (Tarifa congelada)</h4>
+        <p>Sigmaweb está en constante evolución: iremos sumando nuevos módulos y capacidades (como gestión de repuestos, reportes avanzados y nuevas herramientas). Con cada nuevo módulo, la tarifa mensual para <strong>nuevas suscripciones</strong> irá aumentando. Sin embargo, <strong>respetamos el precio original de cada usuario ya registrado ($20.000 ARS/mes hoy)</strong> mientras su suscripción permanezca activa, recibiendo igualmente todas las nuevas mejoras.</p>
+      </div>
+
+      <div style="display:flex; gap:12px; justify-content:flex-end; flex-wrap:wrap; margin-top: 20px;">
+        <button type="button" class="btn-secondary" style="padding: 12px 24px;" onclick="cerrarModalPrecio()">Cerrar</button>
+        <a href="#form-section" class="btn-primary" style="padding: 12px 26px;" onclick="cerrarModalPrecio()">🚀 Crear cuenta gratuita</a>
+      </div>
+    </div>
+  </div>
 
   <!-- ================================================
        SCRIPTS
@@ -1668,6 +2088,23 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/zxcvbn/4.4.2/zxcvbn.js"></script>
 
   <script>
+    // ── MODAL PRECIO CONGELADO
+    const modalPrecio = document.getElementById('modalPrecioCongelado');
+    function abrirModalPrecio() {
+      modalPrecio.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function cerrarModalPrecio() {
+      modalPrecio.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    modalPrecio.addEventListener('click', (e) => {
+      if (e.target === modalPrecio) cerrarModalPrecio();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalPrecio.classList.contains('open')) cerrarModalPrecio();
+    });
+
     // ── AOS
     AOS.init({ duration: 900, once: true, easing: 'ease-out-cubic' });
 
@@ -1767,34 +2204,6 @@
       }
       animate();
     })();
-
-    // ── COUNTER ANIMATION
-    function animateCounters() {
-      document.querySelectorAll('[data-count]').forEach(el => {
-        const target = +el.dataset.count;
-        const suffix = el.dataset.suffix || '';
-        const prefix = el.textContent.startsWith('$') ? '$' : '';
-        let current = 0;
-        const duration = 2000;
-        const step = target / (duration / 16);
-        const timer = setInterval(() => {
-          current = Math.min(current + step, target);
-          el.textContent = prefix + Math.round(current) + suffix;
-          if (current >= target) clearInterval(timer);
-        }, 16);
-      });
-    }
-
-    // Trigger counter on scroll into view
-    const statsBar = document.getElementById('stats-bar');
-    let countersStarted = false;
-    const observer = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting && !countersStarted) {
-        countersStarted = true;
-        animateCounters();
-      }
-    }, { threshold: 0.4 });
-    observer.observe(statsBar);
 
     // ── PASSWORD STRENGTH
     const passwordInput = document.getElementById('password');

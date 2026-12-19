@@ -65,6 +65,9 @@ import org.xml.sax.InputSource;
 public class Controlador {
 
     @Autowired
+    mantenimiento.gestorTareas.infraestructura.multitenant.TenantDao tenantDao;
+
+    @Autowired
     Servicio servicio;
     @Autowired
     UsuarioService usuarioService;
@@ -690,6 +693,17 @@ public class Controlador {
 
             Files.write(svgDestino, svgFile.getBytes(), StandardOpenOption.CREATE,
                     StandardOpenOption.TRUNCATE_EXISTING);
+
+            // Establecer fecha de inicio de actividades por defecto al crear el primer layout
+            if (TenantContext.getTenantId() != null) {
+                tenantDao.findById(TenantContext.getTenantId()).ifPresent(tenant -> {
+                    if (tenant.getInicioDeActividades() == null) {
+                        tenant.setInicioDeActividades(TiempoUtils.ahora());
+                        tenantDao.save(tenant);
+                        log.info("Fecha de inicio de actividades inicializada automáticamente para tenant {}: {}", tenant.getId(), tenant.getInicioDeActividades());
+                    }
+                });
+            }
 
             // Guarda las imágenes en la subcarpeta "imagenes/"
 

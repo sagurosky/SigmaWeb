@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:replace="plantillas/plantilla::head">
+    <title>Configuraciones | SigmaWeb</title>
+</head>
+
+<style>
+    .alert-success {
+        background: rgba(16, 185, 129, 0.12);
+        border: 1px solid rgba(16, 185, 129, 0.35);
+        border-radius: var(--radius-md);
+        color: #059669;
+        padding: 0.85rem 1rem;
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+    .alert-error {
+        background: rgba(220, 38, 38, 0.1);
+        border: 1px solid rgba(220, 38, 38, 0.3);
+        border-radius: var(--radius-md);
+        color: #dc2626;
+        padding: 0.85rem 1rem;
+        margin-bottom: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+</style>
+
+<body>
+    <header th:replace="plantillas/plantilla::header">header</header>
+    <div th:replace="plantillas/plantilla::notificaciones"></div>
+    <div th:replace="plantillas/plantilla::menu"></div>
+
+    <div class="container my-4 animated-fadeIn">
+        <div class="sigma-card" style="max-width: 720px; margin: 0 auto;">
+
+            <div class="sigma-card-header">
+                <h1 class="sigma-card-title">
+                    <i class="fas fa-cog text-primary"></i>
+                    Configuraciones de Planta
+                </h1>
+            </div>
+
+            <!-- Mensaje de éxito -->
+            <div th:if="${mensaje != null}" class="alert-success">
+                <i class="fas fa-check-circle"></i>
+                <span th:text="${mensaje}"></span>
+            </div>
+
+            <!-- Mensaje de error -->
+            <div th:if="${error != null}" class="alert-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span th:text="${error}"></span>
+            </div>
+
+            <form th:action="@{/configuraciones}" method="POST">
+                <div class="p-3 rounded-3 border mb-4" style="background: var(--bg-surface-elevated); border-color: var(--border-color) !important;">
+                    <h5 class="mb-3" style="font-weight: 700; font-size: 1rem;">
+                        <i class="fas fa-chart-line text-primary me-2"></i>Cálculo de Indicadores
+                    </h5>
+
+                    <div class="mb-3">
+                        <label for="inicioDeActividades" class="form-label font-weight-bold">
+                            Fecha y hora de inicio de actividades
+                        </label>
+                        <input type="datetime-local"
+                               class="form-control"
+                               id="inicioDeActividades"
+                               name="inicioDeActividades"
+                               th:value="${inicioDeActividades}" />
+                        <div class="form-text text-muted small mt-2">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Esta fecha define el punto de partida para el cálculo de indicadores (MTBF, disponibilidad y confiabilidad).
+                            Por defecto se establece automáticamente cuando guardas tu primer layout en el editor.
+                        </div>
+                    </div>
+
+                    <div class="mb-2 mt-4">
+                        <label for="rangoIndicadores" class="form-label font-weight-bold">
+                            Rango de tiempo para el cálculo de indicadores
+                        </label>
+                        <select class="form-select" id="rangoIndicadores" name="rangoIndicadores">
+                            <option th:each="promedio : ${promedios}"
+                                    th:value="${promedio}"
+                                    th:text="${promedio}"
+                                    th:selected="${promedio == rangoIndicadores}">
+                            </option>
+                        </select>
+                        <div class="form-text text-muted small mt-2">
+                            <i class="fas fa-clock me-1"></i>
+                            Ventana de tiempo móvil utilizada para calcular los indicadores de mantenimiento de todos los activos.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center pt-2">
+                    <a th:href="@{/layout}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-1"></i> Volver al Layout
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-1"></i> Guardar Configuraciones
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+    <footer th:replace="plantillas/plantilla::footer"></footer>
+</body>
+</html>
