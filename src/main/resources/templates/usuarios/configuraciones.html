@@ -49,6 +49,12 @@
                     <i class="fas fa-cog text-primary"></i>
                     Configuraciones de Planta
                 </h1>
+                <button type="button" class="btn btn-outline-secondary btn-sm"
+                    data-toggle="modal" data-target="#modalAyudaConfiguraciones"
+                    title="¿Cómo afectan estas configuraciones?" id="btnAyudaConfiguraciones"
+                    style="border-radius: 999px; padding: 0.25rem 0.65rem; font-size: 0.8rem;">
+                    <i class="fas fa-question-circle me-1"></i> Ayuda
+                </button>
             </div>
 
             <!-- Mensaje de éxito -->
@@ -117,5 +123,44 @@
     </div>
 
     <footer th:replace="plantillas/plantilla::footer"></footer>
+    <!-- Modal Ayuda Configuraciones -->
+    <div class="modal fade" id="modalAyudaConfiguraciones" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
+            <div class="modal-content" style="background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: var(--radius-lg);">
+                <div class="modal-header" style="border-bottom: 1px solid var(--border-color); padding: 1.1rem 1.5rem;">
+                    <h5 class="modal-title" style="font-weight: 700;">
+                        <i class="fas fa-question-circle text-primary me-2"></i> Guía rápida: Configuraciones de Planta
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar" style="color: var(--text-primary);">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="padding: 1.35rem 1.5rem; font-size: 0.92rem; line-height: 1.6;">
+                    <div class="p-3 mb-3 rounded" style="background: rgba(59, 130, 246, 0.08); border-left: 4px solid #3b82f6;">
+                        <h6 style="font-weight: 700;" class="mb-2">
+                            <i class="fas fa-calendar-day text-primary me-2"></i> 1. Fecha y hora de inicio de actividades
+                        </h6>
+                        <p class="mb-0 text-muted">
+                            Define desde qué momento el sistema empieza a contar el tiempo operativo real de tu planta. Si no existiera este límite, el sistema asumiría que tus máquinas estuvieron operativas sin fallas meses atrás, inflando artificialmente los indicadores. Por defecto se fija al guardar tu primer layout, pero podés ajustarla aquí si cargaste datos históricos.
+                        </p>
+                    </div>
+                    <div class="p-3 rounded" style="background: rgba(16, 185, 129, 0.08); border-left: 4px solid #10b981;">
+                        <h6 style="font-weight: 700; color: #10b981;" class="mb-2">
+                            <i class="fas fa-clock me-2"></i> 2. Rango de tiempo para el cálculo de indicadores
+                        </h6>
+                        <p class="mb-0 text-muted">
+                            Es la ventana móvil (1 mes, 3 meses, 6 meses o 1 año) que se utiliza para calcular <strong>MTBF, Disponibilidad y Confiabilidad</strong> en todos los activos. Una ventana corta (ej. 1 mes) refleja rápidamente cambios recientes; una ventana larga (ej. 1 año) muestra la tendencia histórica estable.
+                        </p>
+                    </div>
+                </div>
+                <div class="modal-footer" style="border-top: 1px solid var(--border-color); padding: 0.9rem 1.5rem;">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">
+                        <i class="fas fa-check me-1"></i> Entendido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>

@@ -501,8 +501,15 @@
                         </form>
                     </div>
 
-                    <a id="botonInformes" th:href="@{/informes}" class="btn">
-                        <i class="fas fa-file-alt"></i> Informes
+                    <a id="botonInformes" th:href="@{/informes}" class="btn d-flex align-items-center justify-content-between">
+                        <span><i class="fas fa-file-alt"></i> Informes</span>
+                        <span th:if="${(informesPendientesSupervisor != null and !#lists.isEmpty(informesPendientesSupervisor)) or (cantidadInformesPendientes != null and cantidadInformesPendientes > 0)}"
+                              class="badge bg-warning text-dark"
+                              style="font-size: 0.72rem; border-radius: 999px; padding: 0.2rem 0.5rem;"
+                              title="Tienes informes pendientes">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span th:text="${informesPendientesSupervisor != null and !#lists.isEmpty(informesPendientesSupervisor) ? #lists.size(informesPendientesSupervisor) : cantidadInformesPendientes}"></span>
+                        </span>
                     </a>
                     <div th:if="${habilitarEditorLayout == 'si'}">
                         <div sec:authorize="hasRole('ROLE_ADMIN')">

@@ -58,7 +58,13 @@
                     <i class="fas fa-microchip text-primary"></i>
                     <span th:text="${activo.nombre}"></span>
                 </h2>
-                <div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-outline-secondary btn-sm"
+                        data-toggle="modal" data-target="#modalAyudaActivo"
+                        title="¿Cómo funciona esta pantalla?" id="btnAyudaActivo"
+                        style="border-radius: 999px; padding: 0.25rem 0.65rem; font-size: 0.8rem;">
+                        <i class="fas fa-question-circle me-1"></i> Ayuda
+                    </button>
                     <!-- Badge de estado principal -->
                     <span th:if="${activo.estado=='detenida'}" class="status-badge status-detenida">
                         <span class="status-badge-dot"></span> Detenido
@@ -744,8 +750,12 @@
                     </div>
                     <form th:id="'evaluarForm+${tarea.id}'" th:action="@{/CerrarSolicitud/}+${tarea.id}">
                         <div class="modal-body">
-                            <p class="detencion-label mb-3">Complete la calificación de 0 a 10 para los siguientes
+                            <p class="detencion-label mb-2">Complete la calificación de 0 a 10 para los siguientes
                                 aspectos del trabajo finalizado.</p>
+                            <div class="alert alert-info py-2 px-3 mb-3" style="font-size: 0.84rem; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); color: var(--text-primary);">
+                                <i class="fas fa-info-circle text-primary me-1"></i>
+                                <strong>Aclaración:</strong> No es obligatorio completar todos los campos. Completa solo los que consideres necesarios; los campos que queden vacíos <strong>no se tendrán en cuenta</strong> para calcular la evaluación promedio.
+                            </div>
                             <div class="eval-input-grid">
                                 <div class="form-floating mb-2">
                                     <input type="number" min="0" max="10" class="form-control" th:name="satisfaccion"
@@ -841,6 +851,79 @@
     </div>
 
     <!-- Scripts de Confirmación SweetAlert2 (Adaptado a Modo Oscuro) y Timers -->
+    <!-- Modal Ayuda de Activo -->
+    <div class="modal fade" id="modalAyudaActivo" tabindex="-1" role="dialog" aria-labelledby="modalAyudaActivoTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
+            <div class="modal-content" style="background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: var(--radius-lg);">
+                <div class="modal-header" style="border-bottom: 1px solid var(--border-color); padding: 1.1rem 1.5rem;">
+                    <h5 class="modal-title" id="modalAyudaActivoTitle" style="font-weight: 700;">
+                        <i class="fas fa-question-circle text-primary me-2"></i> Guía rápida: ¿Cómo funciona la gestión de este activo?
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar" style="color: var(--text-primary);">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body" style="padding: 1.35rem 1.5rem; font-size: 0.92rem; line-height: 1.6;">
+                    <p class="text-muted mb-3">
+                        En esta pantalla se coordina todo lo que ocurre con la máquina en tiempo real, separando claramente las responsabilidades entre <strong>Producción</strong> (quien opera el equipo) y <strong>Mantenimiento</strong> (quien lo repara y cuida).
+                    </p>
+
+                    <!-- Bloque 1: Ciclo de una detención -->
+                    <div class="p-3 mb-3 rounded" style="background: rgba(59, 130, 246, 0.08); border-left: 4px solid #3b82f6;">
+                        <h6 style="font-weight: 700;" class="mb-2">
+                            <i class="fas fa-sync-alt text-primary me-2"></i> 1. El ciclo completo de una detención (4 pasos)
+                        </h6>
+                        <ol class="mb-0 ps-3">
+                            <li class="mb-2">
+                                <strong>Notificación de detención</strong> <span class="badge bg-info text-dark">Producción / Admin</span><br/>
+                                <span class="text-muted">Cuando la máquina se detiene por una falla, Producción presiona <em>"Notificar detención"</em> e indica el motivo. Al instante el activo cambia a estado <strong>Detenido</strong>, suena/aparece la alerta en el layout y empieza a correr el reloj de parada.</span>
+                            </li>
+                            <li class="mb-2">
+                                <strong>Asignación de técnicos</strong> <span class="badge bg-warning text-dark">Mantenimiento / Admin</span><br/>
+                                <span class="text-muted">Mantenimiento recibe el aviso y presiona <em>"Asignar"</em> para elegir qué técnico(s) atenderán la falla. Si un técnico ya está trabajando en otra máquina, el sistema te lo advierte mostrando <em>"Ocupado"</em> (y al pasar el mouse ves dónde está).</span>
+                            </li>
+                            <li class="mb-2">
+                                <strong>Liberación del activo</strong> <span class="badge bg-warning text-dark">Mantenimiento / Técnico / Admin</span><br/>
+                                <span class="text-muted">Una vez reparada la máquina, Mantenimiento presiona <em>"Liberar Activo"</em>. Esto indica que la máquina ya es segura y está lista para volver a producir, cortando el tiempo de reparación técnica.</span>
+                            </li>
+                            <li>
+                                <strong>Cierre y evaluación</strong> <span class="badge bg-info text-dark">Producción / Admin</span><br/>
+                                <span class="text-muted">Producción verifica que el equipo trabaje bien, califica la intervención y cierra la solicitud. Con ese cierre quedan guardados los tiempos reales que alimentan los indicadores (<strong>MTBF, Disponibilidad y Confiabilidad</strong>).</span>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <!-- Bloque 2: Disponibilidad y Preventivos -->
+                    <div class="p-3 mb-3 rounded" style="background: rgba(16, 185, 129, 0.08); border-left: 4px solid #10b981;">
+                        <h6 style="font-weight: 700; color: #10b981;" class="mb-2">
+                            <i class="fas fa-calendar-check me-2"></i> 2. Disponibilidad del activo y Mantenimiento Preventivo
+                        </h6>
+                        <p class="mb-0 text-muted">
+                            Para evitar interrumpir la fabricación, el usuario de <span class="badge bg-info text-dark">Producción</span> puede cambiar el estado del equipo a <strong>"Disponible"</strong> (por ejemplo, cuando no hay orden de producción programada) indicando hasta qué hora está libre. Durante esa ventana, <span class="badge bg-warning text-dark">Mantenimiento</span> queda habilitado para ejecutar las tareas de <strong>Mantenimiento Preventivo</strong> planificadas.
+                        </p>
+                    </div>
+
+                    <!-- Bloque 3: Mejoras -->
+                    <div class="p-3 rounded" style="background: rgba(139, 92, 246, 0.08); border-left: 4px solid #8b5cf6;">
+                        <h6 style="font-weight: 700; color: #8b5cf6;" class="mb-2">
+                            <i class="fas fa-lightbulb me-2"></i> 3. Mejoras y sugerencias sobre el equipo
+                        </h6>
+                        <p class="mb-0 text-muted">
+                            Cualquier usuario que detecte una oportunidad de mejora (seguridad, ergonomía, ahorro o confiabilidad) puede cargarla como una <strong>sugerencia de mejora</strong> en el activo. Estas ideas no se ejecutan automáticamente: quedan en espera hasta que <span class="badge bg-warning text-dark">Mantenimiento</span> las revisa, valida su viabilidad técnica y las aprueba.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="modal-footer" style="border-top: 1px solid var(--border-color); padding: 0.9rem 1.5rem;">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">
+                        <i class="fas fa-check me-1"></i> Entendido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function () {

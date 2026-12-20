@@ -29,6 +29,12 @@
                     <span>Preventivos y Mejoras</span>
                 </h2>
                 <div class="d-flex align-items-center gap-2">
+                    <button type="button" class="btn btn-outline-secondary btn-sm"
+                        data-toggle="modal" data-target="#modalAyudaPreventivos"
+                        title="¿Cómo funcionan los preventivos y mejoras?" id="btnAyudaPreventivos"
+                        style="border-radius: 999px; padding: 0.25rem 0.65rem; font-size: 0.8rem;">
+                        <i class="fas fa-question-circle me-1"></i> Ayuda
+                    </button>
                     <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#myModal">
                         <i class="fas fa-plus-circle me-1"></i> Sugerencia de Preventivo o Mejora
                     </button>
@@ -379,5 +385,44 @@
             });
         }
     </script>
+    <!-- Modal Ayuda Preventivos y Mejoras -->
+    <div class="modal fade" id="modalAyudaPreventivos" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
+            <div class="modal-content" style="background: var(--bg-surface); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: var(--radius-lg);">
+                <div class="modal-header" style="border-bottom: 1px solid var(--border-color); padding: 1.1rem 1.5rem;">
+                    <h5 class="modal-title" style="font-weight: 700;">
+                        <i class="fas fa-question-circle text-primary me-2"></i> Guía rápida: Preventivos y Mejoras
+                    </h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Cerrar" style="color: var(--text-primary);">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="padding: 1.35rem 1.5rem; font-size: 0.92rem; line-height: 1.6;">
+                    <div class="p-3 mb-3 rounded" style="background: rgba(16, 185, 129, 0.08); border-left: 4px solid #10b981;">
+                        <h6 style="font-weight: 700; color: #10b981;" class="mb-2">
+                            <i class="fas fa-calendar-check me-2"></i> 1. ¿Cuándo se puede ejecutar un Preventivo?
+                        </h6>
+                        <p class="mb-0 text-muted">
+                            Para no frenar la fabricación sin aviso, los trabajos preventivos solo se habilitan cuando <span class="badge bg-info text-dark">Producción</span> marca el activo en estado <strong>"Disponible"</strong> (por ejemplo, al finalizar un lote o turno) indicando hasta qué hora está libre. En ese momento <span class="badge bg-warning text-dark">Mantenimiento</span> puede iniciar y registrar la tarea preventiva.
+                        </p>
+                    </div>
+                    <div class="p-3 rounded" style="background: rgba(139, 92, 246, 0.08); border-left: 4px solid #8b5cf6;">
+                        <h6 style="font-weight: 700; color: #8b5cf6;" class="mb-2">
+                            <i class="fas fa-lightbulb me-2"></i> 2. Sugerencias de Preventivo o Mejora
+                        </h6>
+                        <p class="mb-0 text-muted">
+                            Cualquier colaborador puede cargar una sugerencia desde el botón <em>"Sugerencia de Preventivo o Mejora"</em>. Todas las propuestas quedan pendientes de revisión hasta que <span class="badge bg-warning text-dark">Mantenimiento</span> las evalúa, valida su viabilidad y las aprueba para su ejecución.
+                        </p>
+                    </div>
+                </div>
+                <div class="modal-footer" style="border-top: 1px solid var(--border-color); padding: 0.9rem 1.5rem;">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">
+                        <i class="fas fa-check me-1"></i> Entendido
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>
